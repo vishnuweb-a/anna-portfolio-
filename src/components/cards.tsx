@@ -1,0 +1,6 @@
+import {ArrowUpRight} from 'lucide-react'
+import {services, ventures, essays} from '@/content'
+import {Art} from './art'
+export function ServiceCards(){return <div className="service-grid">{services.map((s)=><a key={s.slug} href={'/'+s.slug+'/'} className={'service-card card-'+s.art} data-reveal><div className="card-top"><span className="mono">{s.num} / {s.category}</span><ArrowUpRight size={21}/></div><Art kind={s.art}/><div className="card-copy"><h3 className="display">{s.title}</h3><p>{s.description}</p></div></a>)}</div>}
+export function VentureCards(){return <div className="venture-grid">{ventures.map(v=><article key={v.name} className="venture-card" data-reveal><div className="venture-top"><span className="mono">{v.tag}</span><span className="status">{v.status}</span></div><div className="venture-mark" aria-hidden="true">{v.mark}</div><h3>{v.name}</h3><p>{v.desc}</p></article>)}</div>}
+export function EssayCards(){return <div className="essay-grid">{essays.map((e,i)=><article key={e.title} className="essay-card" data-reveal><span className="mono">0{i+1} / {e.category}</span><h3>{e.title}</h3><p>{e.body}</p><span className="mono muted">EDITORIAL NOTE / DRAFT</span></article>)}</div>}
